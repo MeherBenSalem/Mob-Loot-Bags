@@ -27,7 +27,7 @@ Full notes: [patchnotes/2.0.1.md](patchnotes/2.0.1.md).
 A full rework: new Mythic tier, Bag Luck, bad-luck protection, boss drops, bag carriers, themed Nether/End loot,
 hold-to-open with reveal toasts, Shift loot previews, loot beams, rebuilt Bag Opener and Loot Recycler, the new
 Hourglass bag and Fortune Talisman, 13 advancements, four commented config files and `/lootbags` commands. Every
-texture and screen is new, with new sounds throughout. 1.x worlds and customised `config/mlb/` settings carry over.
+texture and screen is new, with new sounds throughout. 1.x worlds carry over, and customised 1.x `config/mlb/` settings are copied once into the new `config/mob_loot_bags/` files.
 
 Full notes: [patchnotes/2.0.0.md](patchnotes/2.0.0.md).
 

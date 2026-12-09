@@ -122,7 +122,7 @@ Pick the file whose name has your Minecraft version and loader, for example `mob
 ![FAQ](https://raw.githubusercontent.com/MeherBenSalem/Mob-Loot-Bags/main/marketing/images/header-faq.png)
 
 **Does it work with my 1.x world?** Yes. Item and block IDs are unchanged, Timed bags become Hourglass bags, old
-machines keep their contents, and customised `config/mlb/` settings are copied into the new files once.
+machines keep their contents, and customised 1.x `config/mlb/` settings are copied into the new `config/mob_loot_bags/` files once.
 
 **Is it needed on the server and the client?** Both. It adds items, blocks and screens.
 

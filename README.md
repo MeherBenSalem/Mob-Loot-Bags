@@ -87,7 +87,7 @@ missing keys are restored with their defaults, and `/lootbags reload` applies ch
 ## Upgrading from 1.x
 
 Item and block IDs are unchanged, so existing bags and machines stay in your world. Timed bags become Hourglass
-bags, old machines are rearranged into the new slot layout, and customised settings in `config/mlb/` (drop rates,
+bags, old machines are rearranged into the new slot layout, and customised 1.x settings in `config/mlb/` (drop rates,
 whitelist/blacklist, cursed events, custom loot tables, recycler values) are copied into the new files once.
 
 ## Building
