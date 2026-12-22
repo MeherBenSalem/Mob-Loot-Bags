@@ -44,17 +44,3 @@ loom {
         }
     }
 }
-
-// QA only (tools/qa/compat.py): extra mods for the dev runs, as Modrinth project:version ids.
-if (providers.gradleProperty('qaMods').isPresent()) {
-    repositories {
-        maven {
-            name = 'Modrinth'
-            url = 'https://api.modrinth.com/maven'
-            content { includeGroup('maven.modrinth') }
-        }
-    }
-    dependencies {
-        providers.gradleProperty('qaMods').get().split(',').each { modRuntimeOnly("maven.modrinth:${it}") }
-    }
-}

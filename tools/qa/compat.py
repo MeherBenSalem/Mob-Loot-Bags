@@ -75,9 +75,9 @@ def install(versions, run):
 
 
 def start(kind, mc, loader, versions, run):
-    """Obfuscated targets take the mods through Gradle, which remaps them; the others read them from mods/."""
+    """Fabric (which remaps them itself) and NeoForge read the mods from mods/; Forge takes them through Gradle."""
     env = dict(os.environ)
-    if mc == '1.20.1' or (mc == '1.21.1' and loader == 'fabric'):
+    if loader == 'forge':
         env['QA_GRADLE_ARGS'] = '-PqaMods=' + ','.join(f"{p}:{v['id']}" for p, v in versions.items())
     else:
         install(versions, run)
