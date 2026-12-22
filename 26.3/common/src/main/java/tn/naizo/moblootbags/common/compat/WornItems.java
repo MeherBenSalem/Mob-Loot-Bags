@@ -7,7 +7,7 @@ import java.util.Optional;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tn.naizo.moblootbags.common.MobLootBagsCommon;
 
 /**

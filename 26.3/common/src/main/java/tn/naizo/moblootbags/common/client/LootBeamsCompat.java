@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import tn.naizo.moblootbags.common.MobLootBagsCommon;
 import tn.naizo.moblootbags.common.config.ClientConfig;
 import tn.naizo.moblootbags.common.config.LootBagsConfig;

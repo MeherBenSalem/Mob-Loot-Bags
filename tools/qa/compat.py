@@ -84,6 +84,10 @@ def start(kind, mc, loader, versions, run):
     subprocess.run([str(ROOT / 'tools/qa/devrun.sh'), f'start-{kind}', mc, loader], env=env, check=True)
 
 
+def read(path):
+    return path.read_text(errors='replace') if path.exists() else ''
+
+
 def tail(name, lines=60):
     path = LOGS / name
     if path.exists():
@@ -126,15 +130,16 @@ def main():
     (client / 'options.txt').write_text(
         'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n'
         'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:5\nnarrator:0\nsoundCategory_master:0.0\nmaxFps:60\n')
-    client_log = LOGS / f'{args.loader}-client.log'
+    server_log, client_log = LOGS / f'{args.loader}-server.log', LOGS / f'{args.loader}-client.log'
+    crashed = lambda log: 'BUILD FAILED' in read(log)
 
     start('server', args.mc, args.loader, slots, server)
-    if not wait_until(lambda: 'RCON running' in (LOGS / f'{args.loader}-server.log').read_text(errors='replace'), 900):
+    if not wait_until(lambda: crashed(server_log) or 'RCON running' in read(server_log), 900) or crashed(server_log):
         tail(f'{args.loader}-server.log', 150)
         sys.exit('The server did not start')
     rcon = wait_for(25575)
     start('client', args.mc, args.loader, both, client)
-    if not wait_until(lambda: PLAYER in rcon.command('list'), 900):
+    if not wait_until(lambda: crashed(client_log) or PLAYER in rcon.command('list'), 900) or crashed(client_log):
         tail(f'{args.loader}-client.log', 200)
         sys.exit('The client did not join')
     s = Session(display=os.environ['DISPLAY'])
@@ -183,7 +188,7 @@ def main():
     check('taking it off ends it', chance(odds()) == chance(before), odds())
 
     # The beams.
-    text = client_log.read_text(errors='replace')
+    text = read(client_log)
     line = re.search(r'.*(Loot Beams.*(found|not supported)).*', text)
     check('the client uses the Loot Beams mod', line is not None and 'found' in line.group(0), line.group(0) if line else 'nothing logged')
     count = 'Count:1b' if args.mc == '1.20.1' else 'count:1'
@@ -195,7 +200,7 @@ def main():
     # The software renderer is slow; give the beams time to fade in.
     shot = s.shot(LOGS / 'beams.png')
     subprocess.run(['convert', str(shot), '-resize', '1280x', '-quality', '82', str(LOGS / 'beams.jpg')], check=True)
-    text = client_log.read_text(errors='replace')
+    text = read(client_log)
     check('no Mob Loot Bags warning on the client', 'Loot Beams is not supported' not in text)
     check('the client is still online', PLAYER in c('list'))
     errors = [l for l in text.splitlines() if 'moblootbags' in l and ('Exception' in l or 'at ' in l)]
