@@ -128,6 +128,9 @@ def main():
     (server / 'server.properties').write_text(
         'enable-rcon=true\nrcon.password=qa\nrcon.port=25575\nonline-mode=false\nwhite-list=false\nlevel-type=minecraft\\:flat\n'
         'view-distance=5\nspawn-protection=0\ndifficulty=peaceful\nenforce-secure-profile=false\nmax-tick-time=-1\n')
+    # Forge 47's dev server can't load the class it announces itself to the LAN with.
+    (server / 'defaultconfigs').mkdir(exist_ok=True)
+    (server / 'defaultconfigs/forge-server.toml').write_text('[server]\nadvertiseDedicatedServerToLan = false\n')
     (client / 'options.txt').write_text(
         'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n'
         'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:5\nnarrator:0\nsoundCategory_master:0.0\nmaxFps:60\n')
