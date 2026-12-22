@@ -39,6 +39,7 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -204,6 +205,11 @@ public final class MobLootBagsForge {
         @Override
         public boolean isClient() {
             return FMLEnvironment.dist == Dist.CLIENT;
+        }
+
+        @Override
+        public boolean isModLoaded(String modId) {
+            return ModList.get().isLoaded(modId);
         }
     }
 }

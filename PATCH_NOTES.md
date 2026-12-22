@@ -1,5 +1,13 @@
 # Mob Loot Bags — Patch Notes
 
+## 2.1.0
+
+### Additions
+- **Loot Beams support** — with a Loot Beams mod installed, dropped bags get its beam in their tier's colour instead of this mod's particles. `use_loot_beams_mod` in `client.json` turns this off.
+- **Wearable Fortune Talisman** — it works from the Curios charm slot (Forge, NeoForge) and the Trinkets or Trinkets Updated necklace slot. It still works from the inventory.
+
+Full notes: [patchnotes/2.1.0.md](patchnotes/2.1.0.md).
+
 ## 2.0.3
 
 ### Fixes

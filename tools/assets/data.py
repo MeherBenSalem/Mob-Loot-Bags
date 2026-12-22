@@ -115,6 +115,19 @@ def tags(profile):
     return out
 
 
+def accessory_slots(profile):
+    """The Fortune Talisman's slot in accessory mods, relative to data/. Curios: a charm slot (Forge, NeoForge).
+    Trinkets and Trinkets Updated: the necklace slot. Without those mods nothing reads these files."""
+    item_tags = profile.dir('tags/item')
+    talisman = {'values': [f'{NS}:fortune_talisman']}
+    return {
+        f'curios/{item_tags}/charm.json': talisman,
+        f'{NS}/curios/entities/fortune_talisman.json': {'entities': ['minecraft:player'], 'slots': ['charm']},
+        f'trinkets/{item_tags}/chest/necklace.json': talisman,
+        f'trinkets/entities/{NS}.json': {'entities': ['minecraft:player'], 'slots': ['chest/necklace']},
+    }
+
+
 # ----------------------------------------------------------------- advancements
 
 ADVANCEMENTS = [

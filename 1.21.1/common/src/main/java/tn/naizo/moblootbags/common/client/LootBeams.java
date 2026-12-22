@@ -16,6 +16,11 @@ public final class LootBeams {
     private LootBeams() {
     }
 
+    /** How grand a bag's beam is: its tier, with special bags counting as Rare. */
+    static int rank(BagType type) {
+        return type.isTier() ? type.rank() : BagType.RARE.rank();
+    }
+
     public static void tick(ItemEntity entity) {
         Level level = entity.level();
         ClientConfig config = LootBagsConfig.client();
@@ -26,8 +31,8 @@ public final class LootBeams {
         if (type == null) {
             return;
         }
-        int rank = type.isTier() ? type.rank() : BagType.RARE.rank();
-        if (rank < config.beamMinRank) {
+        int rank = rank(type);
+        if (rank < config.beamMinRank || LootBeamsCompat.draws(entity.getItem())) {
             return;
         }
         RandomSource random = level.getRandom();

@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
@@ -129,6 +130,11 @@ public final class MobLootBagsNeoForge {
         @Override
         public boolean isClient() {
             return FMLEnvironment.dist == Dist.CLIENT;
+        }
+
+        @Override
+        public boolean isModLoaded(String modId) {
+            return ModList.get().isLoaded(modId);
         }
     }
 }

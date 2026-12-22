@@ -30,6 +30,7 @@ import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -38,6 +39,7 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 import tn.naizo.moblootbags.common.MobLootBagsCommon;
 import tn.naizo.moblootbags.common.bag.BagData;
+import tn.naizo.moblootbags.common.compat.WornItems;
 import tn.naizo.moblootbags.common.config.BagsConfig;
 import tn.naizo.moblootbags.common.config.DropsConfig;
 import tn.naizo.moblootbags.common.config.LootBagsConfig;
@@ -334,7 +336,9 @@ public final class DropEngine {
         return looting.map(holder -> EnchantmentHelper.getEnchantmentLevel(holder, player)).orElse(0);
     }
 
+    /** In the inventory, or worn in an accessory slot. */
     public static boolean hasTalisman(Player player) {
-        return player.getInventory().contains(stack -> stack.is(ModContent.FORTUNE_TALISMAN.get()));
+        Item talisman = ModContent.FORTUNE_TALISMAN.get();
+        return player.getInventory().contains(stack -> stack.is(talisman)) || WornItems.isWorn(player, talisman);
     }
 }

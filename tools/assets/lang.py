@@ -15,7 +15,7 @@ EN_US = {
     'item.mob_loot_bags.diamond_key': 'Diamond Key',
     'item.mob_loot_bags.diamond_key.tooltip': 'Unlocks one Locked Loot Bag',
     'item.mob_loot_bags.fortune_talisman': 'Fortune Talisman',
-    'item.mob_loot_bags.fortune_talisman.tooltip': 'Carry it: mobs drop loot bags more often, and better ones',
+    'item.mob_loot_bags.fortune_talisman.tooltip': 'Carry or wear it: mobs drop loot bags more often, and better ones',
     'block.mob_loot_bags.loot_bag_opener_block': 'Bag Opener',
     'block.mob_loot_bags.loot_bag_recycle_block': 'Loot Recycler',
     'container.mob_loot_bags.bag_opener': 'Bag Opener',

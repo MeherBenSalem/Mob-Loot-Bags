@@ -62,7 +62,8 @@ server's real loot tables, so datapacks and modpack changes show up too.
 - **Hourglass**: ripens in your inventory over 5 to 10 minutes, then opens into two Epic-or-better bags.
 - **Locked**: needs a Diamond Key, and holds netherite-grade loot.
 - **Summoning**: a bag full of spawn eggs.
-- **Fortune Talisman**: carry it and bags drop more often, and better ones.
+- **Fortune Talisman**: carry it and bags drop more often, and better ones. Wear it in a Curios charm slot or a
+  Trinkets necklace slot if you have either mod.
 
 ![Machines](https://raw.githubusercontent.com/MeherBenSalem/Mob-Loot-Bags/main/marketing/images/header-machines.png)
 
@@ -117,7 +118,7 @@ close your bad-luck protection is.
 | 1.21.1 | ✔ (Fabric API) | ✔ NeoForge | 21 |
 | 1.20.1 | ✔ (Fabric API) | ✔ Forge | 17 |
 
-Pick the file whose name has your Minecraft version and loader, for example `mob_loot_bags-fabric-1.21.1-2.0.3.jar` or `mob_loot_bags-forge-1.20.1-2.0.3.jar`. There is no NeoForge jar for 1.20.1: use the Forge one.
+Pick the file whose name has your Minecraft version and loader, for example `mob_loot_bags-fabric-1.21.1-2.1.0.jar` or `mob_loot_bags-forge-1.20.1-2.1.0.jar`. There is no NeoForge jar for 1.20.1: use the Forge one.
 
 ![FAQ](https://raw.githubusercontent.com/MeherBenSalem/Mob-Loot-Bags/main/marketing/images/header-faq.png)
 
@@ -131,6 +132,12 @@ you can lower the chance per mob, filter mobs, or require a player kill (on by d
 
 **Can I add modded items?** Yes: add them to `#mob_loot_bags:bonus/<tier>`, replace a table with a datapack, or point
 a bag at your own tables in `bags.json`.
+
+**Does it work with Loot Beams?** Yes. With a Loot Beams mod installed, dropped bags get its beam in their tier's
+colour. Set `use_loot_beams_mod` to false in `client.json` to keep our own beams.
+
+**Does it work with Curios or Trinkets?** Yes. The Fortune Talisman fits the Curios charm slot (Forge, NeoForge) and
+the necklace slot of Trinkets (Fabric) or Trinkets Updated (26.2 and 26.3). None of these mods is required.
 
 **Can I turn off the beams, toasts or previews?** Yes, each player can in `client.json`. Servers can change the
 hold time, toasts, titles and announcements in `bags.json` and `drops.json`.

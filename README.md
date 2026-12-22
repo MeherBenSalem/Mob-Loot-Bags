@@ -36,9 +36,12 @@ The mod is needed on both the server and the client.
   and fanfares for Legendary and Mythic bags, Shift loot previews from the real loot tables, and loot beams on
   dropped bags.
 - **Special bags**: Cursed (ambush, jackpot, hex or chaos), Hourglass (ripens into better bags), Locked (needs a
-  Diamond Key) and Summoning (spawn eggs). The Fortune Talisman makes bags likelier and better.
+  Diamond Key) and Summoning (spawn eggs). The Fortune Talisman makes bags likelier and better, from
+  the inventory or an accessory slot.
 - **Machines**: the Bag Opener (9 in / 18 out, four redstone modes, hopper I/O, comparator) and the Loot Recycler
   (junk to bags, bags to stored experience).
+- **Works with** (all optional): Curios, Trinkets and Trinkets Updated slots for the Fortune Talisman, and Loot Beams
+  mods for the beams of dropped bags.
 - **Progression**: 13 advancements, bag statistics and recipe unlocks.
 - **For modpacks**: commented configs, datapack-overridable tables, `#mob_loot_bags:bonus/<tier>` item tags,
   per-mob multipliers, whitelist/blacklist, and `/lootbags` commands to test it all.
@@ -60,7 +63,7 @@ missing keys are restored with their defaults, and `/lootbags reload` applies ch
 | `drops.json` | Drop chances, health scaling, tier weights, Bag Luck, special bag odds, themes, bad-luck protection, bosses, bag carriers, announcements, per-mob multipliers, mob filter |
 | `bags.json` | Opening (hold time, stacks, toasts, titles), loot table overrides per bag, Cursed outcomes, Hourglass timing, Locked bag key, previews |
 | `machines.json` | Bag Opener speed, Loot Recycler speed, points per bag, junk values and bag experience |
-| `client.json` | Loot beams, reveal toast and preview tooltips (client only) |
+| `client.json` | Loot beams (and whether a Loot Beams mod draws them), reveal toast and preview tooltips (client only) |
 
 ### Loot tables and datapacks
 

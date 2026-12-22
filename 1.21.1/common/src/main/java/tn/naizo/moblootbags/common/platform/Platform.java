@@ -14,4 +14,6 @@ public interface Platform {
     boolean isFakePlayer(ServerPlayer player);
 
     boolean isClient();
+
+    boolean isModLoaded(String modId);
 }

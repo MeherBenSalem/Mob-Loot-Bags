@@ -63,6 +63,7 @@ public final class MobLootBagsClient {
         ClientBridge.setSyncedHoldTicks(payload.holdTicks());
         previews = payload.previews();
         previewLines = payload.previewLines();
+        LootBeamsCompat.init();
     }
 
     public static void handleReveal(RevealPayload payload) {

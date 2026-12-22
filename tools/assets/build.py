@@ -188,6 +188,8 @@ def build(version: str):
         if value is None:
             continue
         write_json(datadir / profile.dir(kind) / f'{name}.json', value)
+    for rel, value in data.accessory_slots(profile).items():
+        write_json(res / 'data' / rel, value)
     mineable = res / 'data' / 'minecraft' / profile.dir('tags/block') / 'mineable' / 'pickaxe.json'
     write_json(mineable, {'values': [f'{NS}:loot_bag_opener_block', f'{NS}:loot_bag_recycle_block']})
     adv_dir = datadir / profile.dir('advancement')
