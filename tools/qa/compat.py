@@ -126,7 +126,7 @@ def main():
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text(
         'enable-rcon=true\nrcon.password=qa\nrcon.port=25575\nonline-mode=false\nwhite-list=false\nlevel-type=minecraft\\:flat\n'
-        'view-distance=5\nspawn-protection=0\ndifficulty=peaceful\nenforce-secure-profile=false\n')
+        'view-distance=5\nspawn-protection=0\ndifficulty=peaceful\nenforce-secure-profile=false\nmax-tick-time=-1\n')
     (client / 'options.txt').write_text(
         'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n'
         'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:5\nnarrator:0\nsoundCategory_master:0.0\nmaxFps:60\n')
@@ -216,4 +216,10 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except OSError:
+        # The server went away: its log says why.
+        for log in sorted(LOGS.glob('*.log')):
+            tail(log.name, 150)
+        raise
