@@ -127,7 +127,7 @@ def main():
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text(
         'enable-rcon=true\nrcon.password=qa\nrcon.port=25575\nonline-mode=false\nwhite-list=false\nlevel-type=minecraft\\:flat\n'
-        'view-distance=5\nspawn-protection=0\ndifficulty=peaceful\nenforce-secure-profile=false\nmax-tick-time=-1\n')
+        'view-distance=5\nspawn-protection=0\ndifficulty=easy\nenforce-secure-profile=false\nmax-tick-time=-1\n')
     # Forge 47's dev server can't load the class it announces itself to the LAN with.
     (server / 'defaultconfigs').mkdir(exist_ok=True)
     (server / 'defaultconfigs/forge-server.toml').write_text('[server]\nadvertiseDedicatedServerToLan = false\n')
@@ -151,7 +151,7 @@ def main():
     time.sleep(10)
 
     # A dark platform in the sky.
-    for command in ('gamerule doDaylightCycle false', 'gamerule advance_time false', 'time set 18000', 'weather clear',
+    for command in ('gamerule doMobSpawning false', 'gamerule spawn_mobs false', 'gamerule doDaylightCycle false', 'gamerule advance_time false', 'time set 18000', 'weather clear',
                     f'gamemode creative {PLAYER}', f'clear {PLAYER}', f'tp {PLAYER} 0.5 100 0.5'):
         c(command)
     time.sleep(3)
@@ -207,9 +207,15 @@ def main():
         c(f'summon minecraft:item {-9 + 2 * i}.0 100 9.5 {{Item:{{id:"mob_loot_bags:{bag}",{count}}},PickupDelay:32767,Age:-32768}}')
     s.tp(0.0, 100, -1.5, facing=(0.0, 101.0, 9.5))
     s.hud(False)
-    time.sleep(8)
+    time.sleep(20)
     # The software renderer is slow; give the beams time to fade in.
     shot = s.shot(LOGS / 'beams.png')
+    # The game's own screenshot, where Xvfb shows a black window.
+    s.key('F2')
+    time.sleep(8)
+    own = sorted((client / 'screenshots').glob('*.png'))
+    if own:
+        shot = own[-1]
     subprocess.run(['convert', str(shot), '-resize', '1280x', '-quality', '82', str(LOGS / 'beams.jpg')], check=True)
     text = read(client_log)
     check('no Mob Loot Bags warning on the client', 'Loot Beams is not supported' not in text)

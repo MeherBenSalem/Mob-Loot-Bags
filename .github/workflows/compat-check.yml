@@ -16,30 +16,42 @@ permissions:
   contents: read
 
 jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          MC: ${{ inputs.mc }}
+          ALL: >-
+            [
+            {"mc": "1.20.1", "loader": "fabric", "slots": "trinkets", "beams": "loot-beams-refork", "java": "21"},
+            {"mc": "1.20.1", "loader": "forge", "slots": "curios", "beams": "loot-beams-refork", "java": "21"},
+            {"mc": "1.21.1", "loader": "fabric", "slots": "trinkets", "beams": "loot-beams-refork", "java": "21"},
+            {"mc": "1.21.1", "loader": "neoforge", "slots": "curios", "beams": "loot-beams-refork", "java": "21"},
+            {"mc": "26.2", "loader": "fabric", "slots": "trinkets-updated", "beams": "yet-another-loot-beams-mod,fzzy-config", "java": "25"},
+            {"mc": "26.2", "loader": "neoforge", "slots": "curios", "beams": "lb-reforged", "java": "25"},
+            {"mc": "26.3", "loader": "fabric", "slots": "trinkets-updated", "beams": "lb-reforged", "java": "25"},
+            {"mc": "26.3", "loader": "neoforge", "slots": "curios", "beams": "yet-another-loot-beams-mod,fzzy-config", "java": "25"}
+            ]
+        run: echo "list=$(jq -c --arg mc "$MC" 'map(select($mc == "" or .mc == $mc))' <<<"$ALL")" >> "$GITHUB_OUTPUT"
+
   game:
+    needs: targets
     name: ${{ matrix.mc }} ${{ matrix.loader }} + ${{ matrix.beams }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { mc: "1.20.1", loader: fabric, slots: trinkets, beams: loot-beams-refork, java: 21 }
-          - { mc: "1.20.1", loader: forge, slots: curios, beams: loot-beams-refork, java: 21 }
-          - { mc: "1.21.1", loader: fabric, slots: trinkets, beams: loot-beams-refork, java: 21 }
-          - { mc: "1.21.1", loader: neoforge, slots: curios, beams: loot-beams-refork, java: 21 }
-          - { mc: "26.2", loader: fabric, slots: trinkets-updated, beams: "yet-another-loot-beams-mod,fzzy-config", java: 25 }
-          - { mc: "26.2", loader: neoforge, slots: curios, beams: lb-reforged, java: 25 }
-          - { mc: "26.3", loader: fabric, slots: trinkets-updated, beams: lb-reforged, java: 25 }
-          - { mc: "26.3", loader: neoforge, slots: curios, beams: "yet-another-loot-beams-mod,fzzy-config", java: 25 }
+        include: ${{ fromJSON(needs.targets.outputs.list) }}
     env:
       DISPLAY: ":1"
       QA_LOGS: /tmp/mlb-qa
     steps:
       - uses: actions/checkout@v4
-        if: ${{ !inputs.mc || inputs.mc == matrix.mc }}
       - uses: actions/setup-java@v4
-        if: ${{ !inputs.mc || inputs.mc == matrix.mc }}
         with:
           distribution: temurin
           java-version: |
@@ -47,9 +59,7 @@ jobs:
             25
             21
       - uses: gradle/actions/setup-gradle@v4
-        if: ${{ !inputs.mc || inputs.mc == matrix.mc }}
       - name: Run the game
-        if: ${{ !inputs.mc || inputs.mc == matrix.mc }}
         env:
           MC: ${{ matrix.mc }}
           LOADER: ${{ matrix.loader }}
