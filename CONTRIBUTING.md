@@ -42,6 +42,9 @@ The dev server's `server.properties` needs `enable-rcon=true`, `rcon.password=qa
 `online-mode=false` and `white-list=false`, and the QA client must be an operator (`/op LootGoblin`). If you change
 gameplay, run both scripts on every workspace you touched, for Fabric and Forge (1.20.1) or NeoForge.
 
+`tools/qa/compat.py` runs the same pair with Curios, Trinkets or Trinkets Updated and a Loot Beams mod from Modrinth, and
+checks the support for them. The `Compat check` workflow runs it for every target.
+
 ## Coding expectations
 
 - Prefer small, reviewable PRs over large mixed changes.

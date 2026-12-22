@@ -19,12 +19,12 @@ JAVA_HOME=${QA_JAVA_HOME:-$default_java}
 export JAVA_HOME
 case "$1" in
   start-server)
-    cd "$ROOT/$2" && nohup ./gradlew ":$3:runServer" --no-daemon > "$LOGS/$3-server.log" 2>&1 &
+    cd "$ROOT/$2" && nohup ./gradlew ":$3:runServer" --no-daemon ${QA_GRADLE_ARGS:-} > "$LOGS/$3-server.log" 2>&1 &
     ;;
   start-client)
     # 26.3+ windows through SDL3, which only finds a usable visual on Xvfb through EGL.
     export DISPLAY=${DISPLAY:-:1} LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe SDL_VIDEO_FORCE_EGL=1 ${QA_CLIENT_ENV:-}
-    cd "$ROOT/$2" && nohup ./gradlew ":$3:runQaClient" --no-daemon > "$LOGS/$3-client.log" 2>&1 &
+    cd "$ROOT/$2" && nohup ./gradlew ":$3:runQaClient" --no-daemon ${QA_GRADLE_ARGS:-} > "$LOGS/$3-client.log" 2>&1 &
     ;;
   stop-client|stop-server)
     # Only java processes are considered, so this never matches the calling shell.
