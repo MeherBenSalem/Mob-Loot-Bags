@@ -109,7 +109,7 @@ def main():
     ap.add_argument('--mc', required=True)
     ap.add_argument('--loader', required=True)
     ap.add_argument('--slots', required=True, help='Modrinth slug: curios, trinkets or trinkets-updated')
-    ap.add_argument('--beams', required=True, help='Modrinth slug of a Loot Beams mod')
+    ap.add_argument('--beams', required=True, help='Modrinth slug of a Loot Beams mod, plus any mod it needs but does not declare: a,b')
     args = ap.parse_args()
     LOGS.mkdir(parents=True, exist_ok=True)
     runs = ROOT / args.mc / args.loader / 'runs'
@@ -121,7 +121,8 @@ def main():
     slots, both = {}, {}
     resolve(args.slots, args.mc, args.loader, slots)
     both.update(slots)
-    resolve(args.beams, args.mc, args.loader, both)
+    for project in args.beams.split(','):
+        resolve(project, args.mc, args.loader, both)
 
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text(
@@ -155,8 +156,15 @@ def main():
     time.sleep(2)
 
     # The talisman's slot.
-    odds = lambda: c(f'execute as {PLAYER} run lootbags odds minecraft:zombie')
-    chance = lambda text: float(re.search(r'([\d.]+)%', text).group(1))
+    c('scoreboard objectives add odds dummy')
+
+    def odds():
+        """The command's result is the drop chance in whole percent, whoever its text is sent to."""
+        text = c(f'execute store result score zombie odds as {PLAYER} run lootbags odds minecraft:zombie')
+        score = c('scoreboard players get zombie odds')
+        number = re.search(r'has (-?\d+)', score)
+        return int(number.group(1)) if number else f'{text} / {score}'
+
     if args.slots == 'curios':
         tag, equip = 'curios:charm', [f'curios replace charm 0 {PLAYER} with {TALISMAN}']
         unequip = f'curios replace charm 0 {PLAYER} with minecraft:air'
@@ -172,20 +180,20 @@ def main():
     out = c(f'clear {PLAYER} #{tag} 0')
     check(f'the talisman is in #{tag}', re.search(r'\b1\b', out) is not None, out)
     c(f'clear {PLAYER}')
-    check('odds without it', chance(odds()) == chance(before), before)
+    check('odds without it', odds() == before, str(before))
     for command in equip:
         out = c(command)
         time.sleep(2)
         worn = odds()
-        if chance(worn) > chance(before):
+        if worn != before:
             break
-    check('wearing it raises the odds like carrying it', chance(worn) == chance(carried) > chance(before),
-          f'without: {before.strip()} | carried: {carried.strip()} | worn: {worn.strip()} | command: {out}')
+    check('wearing it raises the odds like carrying it', isinstance(before, int) and worn == carried > before,
+          f'without: {before}% | carried: {carried}% | worn: {worn}% | command: {out}')
     c(f'give {PLAYER} {TALISMAN}')
-    check('worn and carried does not stack', chance(odds()) == chance(carried), odds())
+    check('worn and carried does not stack', odds() == carried, f'{odds()}%')
     c(f'clear {PLAYER}', unequip)
     time.sleep(1)
-    check('taking it off ends it', chance(odds()) == chance(before), odds())
+    check('taking it off ends it', odds() == before, f'{odds()}%')
 
     # The beams.
     text = read(client_log)

@@ -28,10 +28,10 @@ jobs:
           - { mc: "1.20.1", loader: forge, slots: curios, beams: loot-beams-refork, java: 21 }
           - { mc: "1.21.1", loader: fabric, slots: trinkets, beams: loot-beams-refork, java: 21 }
           - { mc: "1.21.1", loader: neoforge, slots: curios, beams: loot-beams-refork, java: 21 }
-          - { mc: "26.2", loader: fabric, slots: trinkets-updated, beams: yet-another-loot-beams-mod, java: 25 }
+          - { mc: "26.2", loader: fabric, slots: trinkets-updated, beams: "yet-another-loot-beams-mod,fzzy-config", java: 25 }
           - { mc: "26.2", loader: neoforge, slots: curios, beams: lb-reforged, java: 25 }
           - { mc: "26.3", loader: fabric, slots: trinkets-updated, beams: lb-reforged, java: 25 }
-          - { mc: "26.3", loader: neoforge, slots: curios, beams: yet-another-loot-beams-mod, java: 25 }
+          - { mc: "26.3", loader: neoforge, slots: curios, beams: "yet-another-loot-beams-mod,fzzy-config", java: 25 }
     env:
       DISPLAY: ":1"
       QA_LOGS: /tmp/mlb-qa
