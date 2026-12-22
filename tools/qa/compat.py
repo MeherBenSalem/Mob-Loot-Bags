@@ -131,6 +131,10 @@ def main():
     # Forge 47's dev server can't load the class it announces itself to the LAN with.
     (server / 'defaultconfigs').mkdir(exist_ok=True)
     (server / 'defaultconfigs/forge-server.toml').write_text('[server]\nadvertiseDedicatedServerToLan = false\n')
+    # NeoForge stops at a warning screen when any mod has a notice (Curios on 26.x does), so the client would never join.
+    (client / 'config').mkdir(exist_ok=True)
+    (client / 'config/neoforge-client.toml').write_text(
+        'showLoadWarnings = false\n[client]\nshowLoadWarnings = false\n')
     (client / 'options.txt').write_text(
         'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n'
         'pauseOnLostFocus:false\nguiScale:2\nrenderDistance:5\nnarrator:0\nsoundCategory_master:0.0\nmaxFps:60\n')

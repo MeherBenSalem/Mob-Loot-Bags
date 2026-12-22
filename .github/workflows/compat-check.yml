@@ -11,6 +11,9 @@ on:
       mc:
         description: "Only this Minecraft version (1.20.1, 1.21.1, 26.2 or 26.3); empty = all"
         required: false
+      loader:
+        description: "Only this loader (fabric, forge or neoforge); empty = all"
+        required: false
 
 permissions:
   contents: read
@@ -24,6 +27,7 @@ jobs:
       - id: list
         env:
           MC: ${{ inputs.mc }}
+          LOADER: ${{ inputs.loader }}
           ALL: >-
             [
             {"mc": "1.20.1", "loader": "fabric", "slots": "trinkets", "beams": "loot-beams-refork", "java": "21"},
@@ -35,7 +39,7 @@ jobs:
             {"mc": "26.3", "loader": "fabric", "slots": "trinkets-updated", "beams": "lb-reforged", "java": "25"},
             {"mc": "26.3", "loader": "neoforge", "slots": "curios", "beams": "yet-another-loot-beams-mod,fzzy-config", "java": "25"}
             ]
-        run: echo "list=$(jq -c --arg mc "$MC" 'map(select($mc == "" or .mc == $mc))' <<<"$ALL")" >> "$GITHUB_OUTPUT"
+        run: echo "list=$(jq -c --arg mc "$MC" --arg loader "$LOADER" 'map(select(($mc == "" or .mc == $mc) and ($loader == "" or .loader == $loader)))' <<<"$ALL")" >> "$GITHUB_OUTPUT"
 
   game:
     needs: targets
